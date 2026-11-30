@@ -1,29 +1,23 @@
 // ==========================================================================
-// PORTAFOLIO MATÍAS PULGAR SALINAS - INTERACTIVIDAD Y FUNCIONALIDADES
+// PORTAFOLIO MATÍAS PULGAR SALINAS — CYBER-GEEK & LIVE SHOWCASE ENGINE
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
-    // 1. CONTROL DE TEMA OSCURO / CLARO
+    // 1. CONTROL DE TEMA (CYBER DARK POR DEFECTO / CELESTE CLARO)
     // ----------------------------------------------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const body = document.body;
 
-    const savedTheme = localStorage.getItem('mpulgar_theme');
-
-    if (savedTheme) {
-        body.className = savedTheme;
-    } else {
-        body.className = 'light-theme';
-    }
+    const savedTheme = localStorage.getItem('mpulgar_cyber_theme');
+    body.className = savedTheme || 'dark-theme';
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
             const isDark = body.classList.contains('dark-theme');
             const newTheme = isDark ? 'light-theme' : 'dark-theme';
-
             body.className = newTheme;
-            localStorage.setItem('mpulgar_theme', newTheme);
+            localStorage.setItem('mpulgar_cyber_theme', newTheme);
         });
     }
 
@@ -36,41 +30,122 @@ document.addEventListener('DOMContentLoaded', () => {
     if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', () => {
             const isOpen = navLinks.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
         });
 
         navLinks.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('open');
-                menuToggle.setAttribute('aria-expanded', false);
+                menuToggle.setAttribute('aria-expanded', 'false');
             });
         });
     }
 
     // ----------------------------------------------------
-    // 3. FILTRADO DE PROYECTOS (CATEGORÍAS)
+    // 3. TABS DE LA CONSOLA / IDE GEEK & TERMINAL INTERACTIVA
+    // ----------------------------------------------------
+    const ideTabs = document.querySelectorAll('.ide-tab');
+    const idePanes = {
+        terminal: document.getElementById('pane-terminal'),
+        ts: document.getElementById('pane-ts'),
+        yaml: document.getElementById('pane-yaml')
+    };
+
+    ideTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            ideTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const target = tab.getAttribute('data-tab');
+            Object.keys(idePanes).forEach(key => {
+                if (idePanes[key]) {
+                    idePanes[key].classList.toggle('active', key === target);
+                }
+            });
+        });
+    });
+
+    const terminalOutput = document.getElementById('terminalOutput');
+    const terminalForm = document.getElementById('terminalForm');
+    const terminalInput = document.getElementById('terminalInput');
+    const termChips = document.querySelectorAll('.term-chip');
+
+    function runTerminalCommand(rawCmd) {
+        if (!terminalOutput) return;
+        const cmd = rawCmd.trim().toLowerCase();
+
+        if (cmd === 'clear') {
+            terminalOutput.innerHTML = '<div class="term-line term-hint">// Consola limpia. Escribe help, proyectos, certs, skills o contacto.</div>';
+            return;
+        }
+
+        const cmdLine = document.createElement('div');
+        cmdLine.className = 'term-line';
+        cmdLine.innerHTML = `<span class="term-prompt">matias@node:~$</span> <span class="term-cmd">${rawCmd}</span>`;
+        terminalOutput.appendChild(cmdLine);
+
+        const resp = document.createElement('div');
+        resp.className = 'term-line';
+
+        if (cmd.includes('proyecto') || cmd === 'ls') {
+            resp.innerHTML = `
+                <div>[1] <strong style="color:#a3e635">Mercado del Condominio</strong> &rarr; ventas.pulgarmatias8.workers.dev</div>
+                <div>[2] <strong style="color:#fb7185">Sistema PyMEs</strong> &rarr; sistema-pymes-peach.vercel.app</div>
+                <div>[3] <strong style="color:#38bdf8">Control de Asistencia</strong> &rarr; control-asistencia-beta-hazel.vercel.app</div>
+                <div>[4] <strong style="color:#c084fc">CV ATS Android App</strong> &rarr; github.com/TheGrone/cvats</div>
+            `;
+        } else if (cmd.includes('cert')) {
+            resp.innerHTML = `
+                <div>&bull; Red Hat OpenShift Admin II &amp; III (DO280 / DO380)</div>
+                <div>&bull; Red Hat OpenShift Virtualization (DO316)</div>
+                <div>&bull; RHEL Automation with Ansible (RH294)</div>
+                <div>&bull; Red Hat System Administration I &amp; II (RH124 / RH134)</div>
+                <div>&bull; Ingeniero en Informática — Duoc UC</div>
+            `;
+        } else if (cmd.includes('skill') || cmd.includes('stack')) {
+            resp.innerHTML = `<div>Frontend: React, Next.js, TypeScript, Angular, Expo | Backend: Python, FastAPI, Spring Boot, PostgreSQL | DevOps: OpenShift, Ansible, Docker, Cloudflare Workers.</div>`;
+        } else if (cmd.includes('contact')) {
+            resp.innerHTML = `<div>Email: pulgarmatias8@gmail.com | WhatsApp: +56 9 7726 2607 | Ubicación: Viña del Mar, Chile.</div>`;
+        } else {
+            resp.innerHTML = `<div>Comandos disponibles: <span style="color:#38bdf8">proyectos</span>, <span style="color:#38bdf8">certs</span>, <span style="color:#38bdf8">skills</span>, <span style="color:#38bdf8">contacto</span>, <span style="color:#38bdf8">clear</span></div>`;
+        }
+
+        terminalOutput.appendChild(resp);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    termChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const cmd = chip.getAttribute('data-cmd');
+            if (cmd) runTerminalCommand(cmd);
+        });
+    });
+
+    if (terminalForm && terminalInput) {
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = terminalInput.value.trim();
+            if (!val) return;
+            terminalInput.value = '';
+            runTerminalCommand(val);
+        });
+    }
+
+    // ----------------------------------------------------
+    // 4. FILTRADO DE PROYECTOS & ACORDEÓN "CONOCE EL PROYECTO"
     // ----------------------------------------------------
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.tarjeta-proyecto');
+    const showcaseCards = document.querySelectorAll('.showcase-card');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
             const filterValue = btn.getAttribute('data-filter');
 
-            projectCards.forEach(card => {
+            showcaseCards.forEach(card => {
                 const category = card.getAttribute('data-category');
                 if (filterValue === 'all' || category === filterValue) {
                     card.style.display = 'flex';
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(10px)';
-                    setTimeout(() => {
-                        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 50);
                 } else {
                     card.style.display = 'none';
                 }
@@ -78,50 +153,97 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const parent = trigger.closest('.project-accordion');
+            if (!parent) return;
+            const isOpen = parent.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+    });
+
     // ----------------------------------------------------
-    // 4. MODAL DEL CURRÍCULUM VITAE (CV)
+    // 5. MODAL DE PREVISUALIZACIÓN EN VIVO (BOTÓN ⤢ AMPLIAR)
+    // ----------------------------------------------------
+    const previewModal = document.getElementById('previewModal');
+    const previewModalTitle = document.getElementById('previewModalTitle');
+    const previewModalIframe = document.getElementById('previewModalIframe');
+    const previewModalExternalLink = document.getElementById('previewModalExternalLink');
+    const closePreviewModalBtn = document.getElementById('closePreviewModalBtn');
+    const previewModalBackdrop = document.getElementById('previewModalBackdrop');
+
+    function openPreviewModal(url, title) {
+        if (!previewModal || !previewModalIframe) return;
+        previewModalIframe.src = url;
+        if (previewModalTitle) previewModalTitle.textContent = title || 'Vista Previa Interactiva';
+        if (previewModalExternalLink) previewModalExternalLink.href = url;
+        previewModal.classList.add('active');
+        previewModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+        if (!previewModal || !previewModalIframe) return;
+        previewModal.classList.remove('active');
+        previewModal.setAttribute('aria-hidden', 'true');
+        previewModalIframe.src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.btn-ampliar, .btn-trigger-preview').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const url = btn.getAttribute('data-preview-url');
+            const title = btn.getAttribute('data-preview-title');
+            if (url) openPreviewModal(url, title);
+        });
+    });
+
+    if (closePreviewModalBtn) closePreviewModalBtn.addEventListener('click', closePreviewModal);
+    if (previewModalBackdrop) previewModalBackdrop.addEventListener('click', closePreviewModal);
+
+    // ----------------------------------------------------
+    // 6. MODAL DEL CURRÍCULUM VITAE (CV)
     // ----------------------------------------------------
     const openCvBtn = document.getElementById('openCvModalBtn');
     const closeCvBtn = document.getElementById('closeCvModalBtn');
     const cvModalCloseBackdrop = document.getElementById('cvModalCloseBackdrop');
     const cvModal = document.getElementById('cvModal');
 
-    function openModal() {
-        if (cvModal) {
-            cvModal.classList.add('active');
-            cvModal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden'; // Evita scroll de fondo
-        }
+    function openCvModal() {
+        if (!cvModal) return;
+        cvModal.classList.add('active');
+        cvModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
     }
 
-    function closeModal() {
-        if (cvModal) {
-            cvModal.classList.remove('active');
-            cvModal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = ''; // Restablece scroll
-        }
+    function closeCvModal() {
+        if (!cvModal) return;
+        cvModal.classList.remove('active');
+        cvModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
     }
 
-    if (openCvBtn) openCvBtn.addEventListener('click', openModal);
-    if (closeCvBtn) closeCvBtn.addEventListener('click', closeModal);
-    if (cvModalCloseBackdrop) cvModalCloseBackdrop.addEventListener('click', closeModal);
+    if (openCvBtn) openCvBtn.addEventListener('click', openCvModal);
+    if (closeCvBtn) closeCvBtn.addEventListener('click', closeCvModal);
+    if (cvModalCloseBackdrop) cvModalCloseBackdrop.addEventListener('click', closeCvModal);
 
-    // Cerrar modal al presionar Escape
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && cvModal && cvModal.classList.contains('active')) {
-            closeModal();
+        if (e.key === 'Escape') {
+            if (cvModal && cvModal.classList.contains('active')) closeCvModal();
+            if (previewModal && previewModal.classList.contains('active')) closePreviewModal();
         }
     });
 
     // ----------------------------------------------------
-    // 5. RESALTADO DE NAVEGACIÓN SEGÚN EL SCROLL
+    // 7. RESALTADO DE NAVEGACIÓN & BOTÓN VOLVER ARRIBA
     // ----------------------------------------------------
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-link');
+    const backToTopBtn = document.getElementById('backToTop');
 
     window.addEventListener('scroll', () => {
         let currentSectionId = '';
-        const scrollPosition = window.pageYOffset + 150;
+        const scrollPosition = window.pageYOffset + 160;
 
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
@@ -137,29 +259,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 link.classList.add('active');
             }
         });
+
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+        }
     });
 
-    // ----------------------------------------------------
-    // 6. BOTÓN VOLVER AL INICIO HACIA ARRIBA
-    // ----------------------------------------------------
-    const backToTopBtn = document.getElementById('backToTop');
-
     if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-        });
-
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
     // ----------------------------------------------------
-    // 7. CHATBOT INTERACTIVO HACIA WHATSAPP
+    // 8. CHATBOT INTERACTIVO HACIA WHATSAPP
     // ----------------------------------------------------
     const WHATSAPP_NUMBER = '56977262607';
     const chatbotToggle = document.getElementById('chatbotToggle');
@@ -200,13 +313,8 @@ document.addEventListener('DOMContentLoaded', () => {
         chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
     }
 
-    if (chatbotToggle) {
-        chatbotToggle.addEventListener('click', () => toggleChatbot());
-    }
-
-    if (chatbotClose) {
-        chatbotClose.addEventListener('click', () => toggleChatbot(false));
-    }
+    if (chatbotToggle) chatbotToggle.addEventListener('click', () => toggleChatbot());
+    if (chatbotClose) chatbotClose.addEventListener('click', () => toggleChatbot(false));
 
     quickReplyBtns.forEach(btn => {
         btn.addEventListener('click', () => {
