@@ -89,9 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cmd.includes('proyecto') || cmd === 'ls') {
             resp.innerHTML = `
                 <div>[1] <strong style="color:#a3e635">Mercado del Condominio</strong> &rarr; ventas.pulgarmatias8.workers.dev</div>
-                <div>[2] <strong style="color:#fb7185">Sistema PyMEs</strong> &rarr; sistema-pymes-peach.vercel.app</div>
-                <div>[3] <strong style="color:#38bdf8">Control de Asistencia</strong> &rarr; control-asistencia-beta-hazel.vercel.app</div>
-                <div>[4] <strong style="color:#c084fc">CV ATS Android App</strong> &rarr; github.com/TheGrone/cvats</div>
+                <div>[2] <strong style="color:#facc15">Galería Lagazio</strong> &rarr; galeria.pulgarmatias8.workers.dev</div>
+                <div>[3] <strong style="color:#fb923c">Metales Publicidad</strong> &rarr; metales-publicidad.vercel.app</div>
+                <div>[4] <strong style="color:#34d399">Portal Web &amp; Admin</strong> &rarr; pag-web-eta.vercel.app</div>
+                <div>[5] <strong style="color:#fb7185">Sistema PyMEs</strong> &rarr; sistema-pymes-peach.vercel.app</div>
+                <div>[6] <strong style="color:#38bdf8">Control de Asistencia</strong> &rarr; control-asistencia-beta-hazel.vercel.app</div>
+                <div>[7] <strong style="color:#c084fc">CV ATS Android App</strong> &rarr; github.com/TheGrone/cvats</div>
             `;
         } else if (cmd.includes('cert')) {
             resp.innerHTML = `

@@ -921,6 +921,24 @@ body.light-theme .filter-btn.active {
         #0c1322;
 }
 
+.stage-glow-gold {
+    background:
+        radial-gradient(ellipse 85% 70% at 50% 0%, rgba(234, 179, 8, 0.22) 0%, rgba(15, 23, 42, 0.92) 75%),
+        #0c1322;
+}
+
+.stage-glow-amber {
+    background:
+        radial-gradient(ellipse 85% 70% at 50% 0%, rgba(249, 115, 22, 0.24) 0%, rgba(15, 23, 42, 0.92) 75%),
+        #0c1322;
+}
+
+.stage-glow-emerald {
+    background:
+        radial-gradient(ellipse 85% 70% at 50% 0%, rgba(16, 185, 129, 0.24) 0%, rgba(15, 23, 42, 0.92) 75%),
+        #0c1322;
+}
+
 .stage-topbar {
     display: flex;
     align-items: center;
@@ -937,6 +955,9 @@ body.light-theme .filter-btn.active {
 .text-crimson { color: #fb7185; }
 .text-cyan { color: #38bdf8; }
 .text-violet { color: #c084fc; }
+.text-gold { color: #facc15; }
+.text-amber { color: #fb923c; }
+.text-emerald { color: #34d399; }
 
 .stage-label {
     font-family: 'JetBrains Mono', monospace;
@@ -1053,6 +1074,22 @@ body.light-theme .filter-btn.active {
 .fallback-asistencia {
     background: linear-gradient(135deg, #0a192e 0%, #0e2947 55%, #070b14 100%);
 }
+
+.fallback-galeria {
+    background: linear-gradient(135deg, #0b1630 0%, #1c2b4a 55%, #070b14 100%);
+}
+
+.fallback-metales {
+    background: linear-gradient(135deg, #21120a 0%, #361d0e 55%, #070b14 100%);
+}
+
+.fallback-pagweb {
+    background: linear-gradient(135deg, #09201a 0%, #103229 55%, #070b14 100%);
+}
+
+.fb-accent-gold { color: #facc15; }
+.fb-accent-amber { color: #fb923c; }
+.fb-accent-emerald { color: #34d399; }
 
 .fb-nav {
     display: flex;
