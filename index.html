@@ -4,9 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matías Pulgar Salinas | Full Stack, Cloud & Software Engineer</title>
+    <title>Matías Pulgar Salinas | Desarrollador Full Stack &amp; Infraestructura Red Hat</title>
     <meta name="description"
-        content="Portafolio profesional de Matías Pulgar Salinas. Ingeniero en Informática, Desarrollador Full Stack y Consultor TI especializado en React, Python, Android, Cloudflare Workers y Red Hat OpenShift." />
+        content="Portafolio de Matías Pulgar Salinas. Ingeniero en Informática (Duoc UC). Desarrollo plataformas web con React, TypeScript y Python, y automatizo infraestructura Red Hat, OpenShift y Ansible." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mpulgar.github.io/" />
+    <meta property="og:title" content="Matías Pulgar Salinas | Full Stack &amp; Red Hat OpenShift" />
+    <meta property="og:description"
+        content="Portafolio de proyectos web, móviles y automatización Red Hat / Ansible / OpenShift. Viña del Mar, Chile." />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +21,7 @@
         rel="stylesheet">
 
     <!-- Estilos -->
-    <link rel="stylesheet" href="style.css?v=2026.7" />
+    <link rel="stylesheet" href="style.css?v=2026.10" />
 </head>
 
 <body class="dark-theme">
@@ -26,16 +31,16 @@
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
 
-    <!-- Top Geek Telemetry Bar -->
+    <!-- Barra Superior Informativa -->
     <div class="telemetry-bar">
         <div class="contenedor telemetry-inner">
             <div class="telemetry-left">
                 <span class="telemetry-ping"></span>
-                <span class="telemetry-item"><strong>SYS.STATUS:</strong> ONLINE</span>
+                <span class="telemetry-item"><strong>ING. EN INFORMÁTICA</strong> (DUOC UC)</span>
                 <span class="telemetry-sep">//</span>
-                <span class="telemetry-item"><strong>LOC:</strong> VIÑA DEL MAR, CL</span>
+                <span class="telemetry-item">VIÑA DEL MAR, CHILE</span>
                 <span class="telemetry-sep hide-mobile">//</span>
-                <span class="telemetry-item hide-mobile"><strong>CLUSTER:</strong> RED HAT OPENSHIFT</span>
+                <span class="telemetry-item hide-mobile">FULL STACK &amp; LINUX / CLOUD</span>
             </div>
         </div>
     </div>
@@ -62,20 +67,9 @@
             </div>
 
             <div class="nav-actions">
-                <!-- Botón CV PDF -->
-                <a href="CV_Matias_Pulgar_Salinas.pdf" target="_blank" rel="noopener noreferrer" class="btn-nav-ghost"
-                    title="Abrir CV en PDF">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                    </svg>
-                    <span>CV.pdf</span>
-                </a>
-
-                <!-- CTA Estilo Referencia: Cotizar proyecto ↗ -->
+                <!-- CTA Principal: Contactar ↗ -->
                 <a href="#contacto" class="btn-cotizar-nav" id="navCotizarBtn">
-                    <span>Cotizar proyecto</span>
+                    <span>Contactar</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -114,6 +108,9 @@
                 </button>
             </div>
         </nav>
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+        </div>
     </header>
 
     <main>
@@ -126,18 +123,18 @@
                             <span class="status-dot"></span>
                             <span>READY_TO_DEPLOY &bull; Ingeniero en Informática</span>
                         </div>
-                        <span class="cyber-chip">Red Hat Trained • Linux &amp; OpenShift</span>
+                        <span class="cyber-chip">Linux, Docker &amp; Red Hat Trained</span>
                     </div>
 
                     <h1 class="hero-title">
-                        Arquitectura &amp; código por <span class="text-gradient">Matías Pulgar</span>
+                        Desarrollo plataformas web y <span class="text-gradient">automatizo infraestructura Linux &amp; Cloud</span>
                     </h1>
 
                     <p class="hero-subtitle">
-                        <strong>Full Stack Developer, Mobile &amp; DevOps Consultant</strong>. Diseño y despliego
-                        ecosistemas web de alto rendimiento, plataformas de comercio, ERPs para empresas y automatización
-                        sobre <strong>React</strong>, <strong>TypeScript</strong>, <strong>Python</strong> y
-                        <strong>Red Hat OpenShift</strong>.
+                        Soy <strong>Matías Pulgar Salinas</strong>, Ingeniero en Informática (Duoc UC) con experiencia en
+                        consultoría TI y desarrollo de software. Construyo aplicaciones full stack con <strong>React</strong>,
+                        <strong>TypeScript</strong>, <strong>Python (FastAPI)</strong> y <strong>SQL</strong>, y automatizo entornos
+                        <strong>Linux (Ubuntu/RHEL)</strong>, <strong>Docker</strong> y <strong>Ansible</strong>.
                     </p>
 
                     <div class="hero-buttons">
@@ -151,27 +148,27 @@
                             </svg>
                         </a>
 
-                        <a href="CV_Matias_Pulgar_Salinas.pdf" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-cv">
+                        <button id="openCvModalBtn" class="btn btn-cv" title="Ver o descargar CV en PDF">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
                             </svg>
-                            <span>Descargar CV</span>
-                        </a>
-
-                        <button id="openCvModalBtn" class="btn btn-outline" title="Ver CV en pantalla">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                            <span>Visor CV</span>
+                            <span>Ver / Descargar CV</span>
                         </button>
+
+                        <a href="https://github.com/TheGrone" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline" title="Ver repositorios en GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
                     </div>
 
                     <div class="hero-stats">
@@ -186,8 +183,8 @@
                         </div>
                         <div class="stat-divider"></div>
                         <div class="stat-item">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Cloud &amp; Web Deploy</span>
+                            <span class="stat-number">1 año</span>
+                            <span class="stat-label">Consultoría TI (INVOKE)</span>
                         </div>
                     </div>
                 </div>
@@ -211,17 +208,18 @@
                         <!-- TAB 1: TERMINAL INTERACTIVA -->
                         <div class="ide-pane active" id="pane-terminal">
                             <div class="terminal-body" id="terminalOutput">
-                                <div class="term-line"><span class="term-prompt">matias@cyber-node:~$</span> <span class="term-cmd">neofetch --dev</span></div>
+                                <div class="term-line"><span class="term-prompt">matias@cyber-node:~$</span> <span
+                                        class="term-cmd">neofetch --dev</span></div>
                                 <div class="term-neofetch">
                                     <pre class="ascii-art">   /\/\   |  \
   /    \  |__/
  / /\/\ \ |</pre>
                                     <div class="neofetch-info">
-                                        <div><span class="nf-key">OS:</span> RHEL 9 / OpenShift 4</div>
+                                        <div><span class="nf-key">OS:</span> Linux (Ubuntu / RHEL) &bull; Docker</div>
                                         <div><span class="nf-key">Host:</span> Matías Pulgar Salinas</div>
                                         <div><span class="nf-key">Kernel:</span> Ing. Informática (Duoc UC)</div>
-                                        <div><span class="nf-key">Stack:</span> React, TS, Python, FastAPI, SQL</div>
-                                        <div><span class="nf-key">Status:</span> <span class="nf-online">● Disponible para proyectos</span></div>
+                                        <div><span class="nf-key">Stack:</span> Python, FastAPI, React, TS, SQL</div>
+                                        <div><span class="nf-key">Status:</span> <span class="nf-online">● Disponible (Empleo TI &amp; Proyectos)</span></div>
                                     </div>
                                 </div>
                                 <div class="term-line term-hint">// Haz clic en un comando o escríbelo abajo:</div>
@@ -234,7 +232,8 @@
                             </div>
                             <form class="terminal-input-row" id="terminalForm">
                                 <span class="term-prompt">matias@node:~$</span>
-                                <input type="text" id="terminalInput" placeholder="Escribe: proyectos, certs, skills, contacto..." autocomplete="off" />
+                                <input type="text" id="terminalInput"
+                                    placeholder="Escribe: proyectos, certs, skills, contacto..." autocomplete="off" />
                             </form>
                         </div>
 
@@ -252,7 +251,8 @@
 
                         <!-- TAB 3: OPENSHIFT YAML -->
                         <div class="ide-pane" id="pane-yaml">
-                            <pre class="code-block"><code><span class="line-num">01</span> <span class="token-property">apiVersion</span>: <span class="token-string">apps.openshift.io/v1</span>
+                            <pre
+                                class="code-block"><code><span class="line-num">01</span> <span class="token-property">apiVersion</span>: <span class="token-string">apps.openshift.io/v1</span>
 <span class="line-num">02</span> <span class="token-property">kind</span>: <span class="token-string">DeploymentConfig</span>
 <span class="line-num">03</span> <span class="token-property">metadata</span>:
 <span class="line-num">04</span>   <span class="token-property">name</span>: <span class="token-variable">matias-portfolio-cluster</span>
@@ -319,8 +319,10 @@
                                         </div>
                                         <div class="fb-hero">
                                             <span class="fb-kicker">COMUNIDAD CONECTADA</span>
-                                            <h4>Compra y vende entre vecinos. <br><span class="fb-accent-lime">Rápido, seguro y sin comisiones.</span></h4>
-                                            <p>Explora productos, comida casera, servicios y artículos del condominio con contacto directo por WhatsApp.</p>
+                                            <h4>Compra y vende entre vecinos. <br><span class="fb-accent-lime">Rápido,
+                                                    seguro y sin comisiones.</span></h4>
+                                            <p>Explora productos, comida casera, servicios y artículos del condominio
+                                                con contacto directo por WhatsApp.</p>
                                             <div class="fb-pills">
                                                 <span>🛒 Todo</span>
                                                 <span>🍔 Comida</span>
@@ -339,7 +341,9 @@
                                     <button type="button" class="btn-ampliar"
                                         data-preview-url="https://ventas.pulgarmatias8.workers.dev/"
                                         data-preview-title="Mercado del Condominio — Compra y vende entre vecinos">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <polyline points="9 21 3 21 3 15"></polyline>
                                             <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -361,22 +365,29 @@
 
                             <h3 class="showcase-title">Mercado del Condominio</h3>
                             <p class="showcase-desc">
-                                Plataforma de comercio local para comprar, vender y ofrecer productos o servicios entre vecinos del condominio, con catálogo filtrable y conexión instantánea.
+                                Plataforma de comercio local para comprar, vender y ofrecer productos o servicios entre
+                                vecinos del condominio, con catálogo filtrable y conexión instantánea.
                             </p>
 
                             <!-- Acordeón Conoce el Proyecto -->
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Despliegue Serverless &amp; Edge Cache:</strong> Alojado sobre Cloudflare Workers con caché distribuida en el Edge para latencia mínima.</li>
-                                        <li><strong>Flujo de Ventas Vecinal:</strong> Publicación rápida por categoría, precios y contacto directo sin intermediarios.</li>
-                                        <li><strong>Pipeline CI/CD:</strong> Despliegue automatizado desde GitHub hacia la red global de Cloudflare.</li>
+                                        <li><strong>Despliegue Serverless &amp; Edge Cache:</strong> Alojado sobre
+                                            Cloudflare Workers con caché distribuida en el Edge para latencia mínima.
+                                        </li>
+                                        <li><strong>Flujo de Ventas Vecinal:</strong> Publicación rápida por categoría,
+                                            precios y contacto directo sin intermediarios.</li>
+                                        <li><strong>Pipeline CI/CD:</strong> Despliegue automatizado desde GitHub hacia
+                                            la red global de Cloudflare.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -402,14 +413,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://ventas.pulgarmatias8.workers.dev/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://ventas.pulgarmatias8.workers.dev/" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/ventas" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/ventas" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -446,8 +461,10 @@
                                         </div>
                                         <div class="fb-hero">
                                             <span class="fb-kicker">VALPARAÍSO &bull; INDEPENDENCIA 1978</span>
-                                            <h4>Directorio y compras por local <br><span class="fb-accent-gold">en Galería Lagazio.</span></h4>
-                                            <p>Compra en línea directamente a nuestros locales numerados con retiro en tienda o despacho a domicilio.</p>
+                                            <h4>Directorio y compras por local <br><span class="fb-accent-gold">en
+                                                    Galería Lagazio.</span></h4>
+                                            <p>Compra en línea directamente a nuestros locales numerados con retiro en
+                                                tienda o despacho a domicilio.</p>
                                             <div class="fb-pills">
                                                 <span>📍 Locales Numerados</span>
                                                 <span>🛍️ Retiro / Despacho</span>
@@ -465,7 +482,9 @@
                                     <button type="button" class="btn-ampliar"
                                         data-preview-url="https://galeria.pulgarmatias8.workers.dev/"
                                         data-preview-title="Galería Lagazio — Portal Comercial">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <polyline points="9 21 3 21 3 15"></polyline>
                                             <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -481,27 +500,32 @@
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
-                                <span class="meta-kicker">GALERÍA COMERCIAL &amp; BRANDING</span>
-                                <span class="demo-pill">Demo disponible</span>
+                                <span class="meta-kicker">MAQUETA COMERCIAL &amp; BRANDING</span>
+                                <span class="demo-pill">Prototipo / Demo</span>
                             </div>
 
                             <h3 class="showcase-title">Galería Lagazio</h3>
                             <p class="showcase-desc">
-                                Directorio y portal de compras en línea para Galería Lagazio (Calle Independencia 1978, Valparaíso), con locales numerados, retiro en tienda y despacho a domicilio.
+                                Maqueta de directorio y compras por locales numerados (Calle Independencia 1978, Valparaíso), diseñada como prototipo para mostrar diseño de marca y flujo comercial en Cloudflare Workers.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Identidad de Marca:</strong> Paleta corporativa azul/dorado aplicada a tarjetas de sucursales y fachadas reales.</li>
-                                        <li><strong>Rendimiento Edge:</strong> Servido directamente desde Cloudflare Workers con respuesta en milisegundos.</li>
-                                        <li><strong>Diseño Responsivo:</strong> Experiencia optimizada tanto en escritorio como en dispositivos móviles.</li>
+                                        <li><strong>Identidad de Marca:</strong> Paleta corporativa azul/dorado aplicada
+                                            a tarjetas de sucursales y fachadas reales.</li>
+                                        <li><strong>Rendimiento Edge:</strong> Servido directamente desde Cloudflare
+                                            Workers con respuesta en milisegundos.</li>
+                                        <li><strong>Diseño Responsivo:</strong> Experiencia optimizada tanto en
+                                            escritorio como en dispositivos móviles.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -526,14 +550,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://galeria.pulgarmatias8.workers.dev/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://galeria.pulgarmatias8.workers.dev/" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/galeria" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/galeria" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -570,8 +598,10 @@
                                         </div>
                                         <div class="fb-hero">
                                             <span class="fb-kicker">METALMECÁNICA &amp; PRECISIÓN</span>
-                                            <h4>Precisión en Acero, Cromo y Níquel <br><span class="fb-accent-amber">para la Industria.</span></h4>
-                                            <p>Fabricación de piezas de precisión a pedido, estructuras metálicas y soluciones de mecánica industrial.</p>
+                                            <h4>Precisión en Acero, Cromo y Níquel <br><span
+                                                    class="fb-accent-amber">para la Industria.</span></h4>
+                                            <p>Fabricación de piezas de precisión a pedido, estructuras metálicas y
+                                                soluciones de mecánica industrial.</p>
                                             <div class="fb-pills">
                                                 <span>🔩 Piezas a Pedido</span>
                                                 <span>🏗️ Estructuras</span>
@@ -589,7 +619,9 @@
                                     <button type="button" class="btn-ampliar"
                                         data-preview-url="https://metales-publicidad.vercel.app/"
                                         data-preview-title="Ingeniería Integral SpA | Metalmecánica y Piezas de Precisión">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <polyline points="9 21 3 21 3 15"></polyline>
                                             <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -605,27 +637,32 @@
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
-                                <span class="meta-kicker">SITIO INDUSTRIAL &amp; SERVICIOS</span>
-                                <span class="demo-pill">Demo disponible</span>
+                                <span class="meta-kicker">MAQUETA INDUSTRIAL &amp; SERVICIOS</span>
+                                <span class="demo-pill">Prototipo / Demo</span>
                             </div>
 
                             <h3 class="showcase-title">Ingeniería Integral SpA</h3>
                             <p class="showcase-desc">
-                                Sitio web corporativo para soluciones metalmecánicas, fabricación de piezas de precisión a pedido en acero, cromo y níquel, estructuras metálicas y mecánica industrial.
+                                Prototipo web corporativo para rubro metalmecánico (piezas de precisión en acero, cromo y níquel, estructuras metálicas), desarrollado como muestra de diseño industrial y responsividad móvil.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Enfoque Industrial:</strong> Presentación técnica de fabricación de piezas en acero, cromo, níquel y estructuras metálicas.</li>
-                                        <li><strong>Responsividad Mobile:</strong> Menú móvil adaptativo y ajuste preciso del logotipo corporativo IIS.</li>
-                                        <li><strong>Despliegue Continuo:</strong> Conectado a GitHub y Vercel para publicación instantánea.</li>
+                                        <li><strong>Enfoque Industrial:</strong> Presentación técnica de fabricación de
+                                            piezas en acero, cromo, níquel y estructuras metálicas.</li>
+                                        <li><strong>Responsividad Mobile:</strong> Menú móvil adaptativo y ajuste
+                                            preciso del logotipo corporativo IIS.</li>
+                                        <li><strong>Despliegue Continuo:</strong> Conectado a GitHub y Vercel para
+                                            publicación instantánea.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -650,14 +687,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://metales-publicidad.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://metales-publicidad.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/metales-publicidad" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/metales-publicidad" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -694,8 +735,12 @@
                                         </div>
                                         <div class="fb-hero">
                                             <span class="fb-kicker">LIMPIEZA, HIGIENE E INSUMOS</span>
-                                            <h4>Difusión de productos profesionales <br><span class="fb-accent-emerald">con panel de administración editable.</span></h4>
-                                            <p>Catálogo digital para exhibir insumos de limpieza profesional e higiene, administrado desde una ruta privada (/admin) para subir y editar productos.</p>
+                                            <h4>Difusión de productos profesionales <br><span
+                                                    class="fb-accent-emerald">con panel de administración
+                                                    editable.</span></h4>
+                                            <p>Catálogo digital para exhibir insumos de limpieza profesional e higiene,
+                                                administrado desde una ruta privada (/admin) para subir y editar
+                                                productos.</p>
                                             <div class="fb-pills">
                                                 <span>🧼 Limpieza Prof.</span>
                                                 <span>🔐 Editor /admin</span>
@@ -704,8 +749,11 @@
                                         </div>
                                     </div>
 
-                                    <a href="https://pag-web-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-ampliar" title="Abrir sitio KROMO SPA en pestaña nueva">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <a href="https://pag-web-eta.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                        class="btn-ampliar" title="Abrir sitio KROMO SPA en pestaña nueva">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="7" y1="17" x2="17" y2="7"></line>
                                             <polyline points="7 7 17 7 17 17"></polyline>
                                         </svg>
@@ -714,32 +762,39 @@
                                 </div>
                             </div>
 
-                            <div class="stage-caption">Protegido con cabeceras de seguridad (X-Frame-Options: DENY) &bull; Ábrelo en pestaña nueva</div>
+                            <div class="stage-caption">Protegido con cabeceras de seguridad (X-Frame-Options: DENY)
+                                &bull; Ábrelo en pestaña nueva</div>
                         </div>
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
-                                <span class="meta-kicker">CATÁLOGO DE PRODUCTOS &amp; PANEL ADMIN</span>
-                                <span class="demo-pill">Demo disponible</span>
+                                <span class="meta-kicker">MAQUETA CATÁLOGO &amp; PANEL ADMIN</span>
+                                <span class="demo-pill">Prototipo / Demo</span>
                             </div>
 
                             <h3 class="showcase-title">KROMO SPA — Limpieza &amp; Admin</h3>
                             <p class="showcase-desc">
-                                Plataforma web para difundir el catálogo de productos de limpieza profesional, higiene e insumos de KROMO SPA (desde 1969), con un panel administrativo oculto para subir y editar productos.
+                                Maqueta web para difusión de catálogo de limpieza profesional e insumos, con panel administrativo oculto (/admin) para editar y publicar productos, más cabeceras de seguridad CSP.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Difusión Comercial:</strong> Exhibición clara del catálogo de limpieza profesional, higiene e insumos industriales.</li>
-                                        <li><strong>Panel de Administración (/admin):</strong> Ruta privada para agregar, modificar y actualizar el contenido y productos publicados en el sitio.</li>
-                                        <li><strong>Security Hardening:</strong> Configurado con cabeceras CSP estrictas y protección anti-embebido (<code>X-Frame-Options: DENY</code>).</li>
+                                        <li><strong>Difusión Comercial:</strong> Exhibición clara del catálogo de
+                                            limpieza profesional, higiene e insumos industriales.</li>
+                                        <li><strong>Panel de Administración (/admin):</strong> Ruta privada para
+                                            agregar, modificar y actualizar el contenido y productos publicados en el
+                                            sitio.</li>
+                                        <li><strong>Security Hardening:</strong> Configurado con cabeceras CSP estrictas
+                                            y protección anti-embebido (<code>X-Frame-Options: DENY</code>).</li>
                                     </ul>
                                 </div>
                             </div>
@@ -765,14 +820,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://pag-web-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://pag-web-eta.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/pag-web" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/pag-web" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -809,12 +868,14 @@
                                         </div>
                                         <div class="fb-hero">
                                             <span class="fb-kicker">GESTIÓN EMPRESARIAL</span>
-                                            <h4>Control total de ventas, inventario <br><span class="fb-accent-crimson">y finanzas en un solo lugar.</span></h4>
-                                            <p>Panel administrativo moderno con métricas comerciales, flujo de caja y gestión de productos para pequeñas y medianas empresas.</p>
+                                            <h4>Control total de ventas, inventario <br><span
+                                                    class="fb-accent-crimson">y finanzas en un solo lugar.</span></h4>
+                                            <p>Panel administrativo moderno con métricas comerciales, flujo de caja y
+                                                gestión de productos para pequeñas y medianas empresas.</p>
                                             <div class="fb-kpi-row">
-                                                <div class="fb-kpi"><strong>+128%</strong><span>Eficiencia</span></div>
-                                                <div class="fb-kpi"><strong>24/7</strong><span>Cloud Sync</span></div>
-                                                <div class="fb-kpi"><strong>KPIs</strong><span>En Vivo</span></div>
+                                                <div class="fb-kpi"><strong>React</strong><span>Frontend</span></div>
+                                                <div class="fb-kpi"><strong>TypeScript</strong><span>Tipado</span></div>
+                                                <div class="fb-kpi"><strong>Vercel</strong><span>Deploy</span></div>
                                             </div>
                                         </div>
                                     </div>
@@ -828,7 +889,9 @@
                                     <button type="button" class="btn-ampliar"
                                         data-preview-url="https://sistema-pymes-peach.vercel.app/"
                                         data-preview-title="Sistema PyMEs — Plataforma de Gestión Comercial">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <polyline points="9 21 3 21 3 15"></polyline>
                                             <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -844,27 +907,32 @@
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
-                                <span class="meta-kicker">PLATAFORMA ERP PARA PYMES</span>
-                                <span class="demo-pill">Demo disponible</span>
+                                <span class="meta-kicker">PROTOTIPO ERP PARA PYMES</span>
+                                <span class="demo-pill">Prototipo / Demo</span>
                             </div>
 
                             <h3 class="showcase-title">Sistema PyMEs</h3>
                             <p class="showcase-desc">
-                                Sistema integral para la administración comercial, control de stock, seguimiento de ventas y reportería ejecutiva enfocado en pequeñas y medianas empresas.
+                                Prototipo de sistema web para administración comercial, control de stock, seguimiento de ventas y reportería para pequeñas y medianas empresas.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Módulos &amp; Datos:</strong> Gestión de inventario, registro de ventas, clientes y panel financiero con control de acceso y políticas RLS (Row Level Security).</li>
-                                        <li><strong>Arquitectura Reactiva:</strong> Componentes tipados en TypeScript con validación de estado y pipeline CI/CD automático en Vercel.</li>
-                                        <li><strong>Experiencia Operativa:</strong> Interfaz rápida pensada para operación diaria en comercios y oficinas.</li>
+                                        <li><strong>Módulos Comerciales:</strong> Gestión de inventario, registro de
+                                            ventas, clientes y vista financiera.</li>
+                                        <li><strong>Frontend Reactivo:</strong> Construido con React, Next.js y
+                                            TypeScript, desplegado en Vercel.</li>
+                                        <li><strong>Experiencia Operativa:</strong> Interfaz pensada para el uso diario
+                                            en comercios y oficinas.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -890,14 +958,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://sistema-pymes-peach.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://sistema-pymes-peach.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/sistema-pymes" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/sistema-pymes" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -933,13 +1005,16 @@
                                             <span class="fb-cta-mini">Turno Activo</span>
                                         </div>
                                         <div class="fb-hero">
-                                            <span class="fb-kicker">SISTEMA BIOMÉTRICO / WEB</span>
-                                            <h4>Registro de turnos, marcaje <br><span class="fb-accent-cyan">y reportería laboral exacta.</span></h4>
-                                            <p>Monitoreo de entradas, salidas, horas extra y exportación de reportes para equipos de trabajo en tiempo real.</p>
+                                            <span class="fb-kicker">CONTROL DE JORNADA WEB</span>
+                                            <h4>Registro de turnos, marcaje <br><span class="fb-accent-cyan">y
+                                                    reportería laboral.</span></h4>
+                                            <p>Monitoreo de entradas, salidas, horas trabajadas y exportación de
+                                                reportes para equipos de trabajo.</p>
                                             <div class="fb-kpi-row">
+                                                <div class="fb-kpi"><strong>Turnos</strong><span>Control</span></div>
                                                 <div class="fb-kpi"><strong>SQL</strong><span>Relacional</span></div>
-                                                <div class="fb-kpi"><strong>100%</strong><span>Trazabilidad</span></div>
-                                                <div class="fb-kpi"><strong>PDF/XLS</strong><span>Reportes</span></div>
+                                                <div class="fb-kpi"><strong>Reportes</strong><span>Exportación</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -953,7 +1028,9 @@
                                     <button type="button" class="btn-ampliar"
                                         data-preview-url="https://control-asistencia-beta-hazel.vercel.app/"
                                         data-preview-title="Control de Asistencia — Gestión de Turnos y Personal">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <polyline points="9 21 3 21 3 15"></polyline>
                                             <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -975,21 +1052,27 @@
 
                             <h3 class="showcase-title">Control de Asistencia</h3>
                             <p class="showcase-desc">
-                                Plataforma web para el registro de entradas y salidas de colaboradores, control de horas trabajadas, administración de turnos y generación de reportes.
+                                Plataforma web para el registro de entradas y salidas de colaboradores, control de horas
+                                trabajadas, administración de turnos y generación de reportes.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Control Horario &amp; Auditoría:</strong> Marcaje con validación de jornada, cálculo de atrasos y trazabilidad por usuario mediante políticas RLS.</li>
-                                        <li><strong>Persistencia Relacional:</strong> Esquema SQL normalizado para historial de turnos, departamentos y exportación de reportes.</li>
-                                        <li><strong>Despliegue Automatizado:</strong> Integración continua desde GitHub con pipeline automático en Vercel.</li>
+                                        <li><strong>Control Horario:</strong> Registro de marcajes de entrada y salida,
+                                            cálculo de horas trabajadas y gestión de turnos.</li>
+                                        <li><strong>Persistencia Relacional:</strong> Modelado SQL para historial por
+                                            empleado y departamento.</li>
+                                        <li><strong>Despliegue Web:</strong> Publicado en Vercel desde el repositorio en
+                                            GitHub.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1015,14 +1098,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://control-asistencia-beta-hazel.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://control-asistencia-beta-hazel.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Ver proyecto en vivo</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/control-asistencia" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/control-asistencia" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -1055,11 +1142,13 @@
                                     <div class="android-showcase-layout">
                                         <div class="android-copy">
                                             <span class="fb-kicker">ANDROID NATIVE EXPERIENCE</span>
-                                            <h4>Optimiza tu CV para filtros ATS. <br><span class="fb-accent-violet">Directo desde tu smartphone.</span></h4>
-                                            <p>Evaluación de palabras clave, puntaje de compatibilidad ATS y gestión de perfiles técnicos en movilidad.</p>
+                                            <h4>Optimiza tu CV para filtros ATS. <br><span
+                                                    class="fb-accent-violet">Directo desde tu smartphone.</span></h4>
+                                            <p>Evaluación de palabras clave, puntaje de compatibilidad ATS y gestión de
+                                                perfiles técnicos en movilidad.</p>
                                             <div class="android-badges-row">
                                                 <span class="apk-chip">📦 APK Build Ready</span>
-                                                <span class="apk-chip">⚡ 60 FPS Native UI</span>
+                                                <span class="apk-chip">📱 React Native UI</span>
                                             </div>
                                         </div>
 
@@ -1068,7 +1157,7 @@
                                             <div class="phone-pro-screen">
                                                 <div class="p-top">
                                                     <span>CV ATS Scanner</span>
-                                                    <span class="p-score">94% Match</span>
+                                                    <span class="p-score">Demo UI</span>
                                                 </div>
                                                 <div class="p-meter">
                                                     <div class="p-meter-fill"></div>
@@ -1100,21 +1189,28 @@
 
                             <h3 class="showcase-title">CV ATS Mobile App</h3>
                             <p class="showcase-desc">
-                                Aplicación móvil para Android enfocada en analizar, estructurar y optimizar currículums técnicos frente a sistemas de filtrado automático de candidatos (ATS).
+                                Aplicación móvil para Android enfocada en analizar, estructurar y optimizar currículums
+                                técnicos frente a sistemas de filtrado automático de candidatos (ATS).
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce el proyecto</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Almacenamiento Cifrado Offline:</strong> Persistencia local segura en el dispositivo para resguardar datos personales y currículums sin depender de conexión.</li>
-                                        <li><strong>Motor de Scoring ATS:</strong> Análisis de keywords técnicas, legibilidad y compatibilidad estructural frente a filtros de reclutamiento.</li>
-                                        <li><strong>Pipeline Móvil:</strong> Compilación automatizada de artefactos <code>.apk</code> en React Native / Expo y distribución vía GitHub Releases.</li>
+                                        <li><strong>Desarrollo Móvil:</strong> Creada con React Native y Expo para
+                                            dispositivos Android.</li>
+                                        <li><strong>Análisis de Keywords TI:</strong> Verificación de habilidades
+                                            técnicas, legibilidad y estructura compatible con filtros ATS.</li>
+                                        <li><strong>Distribución Directa:</strong> Empaquetado en archivo instalable
+                                            <code>.apk</code> a través de GitHub Releases.
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
@@ -1123,9 +1219,8 @@
                                 <span class="spec-label">TECNOLOGÍAS</span>
                                 <div class="spec-tags">
                                     <span class="spec-tag">React Native</span>
-                                    <span class="spec-tag">Expo EAS</span>
+                                    <span class="spec-tag">Expo</span>
                                     <span class="spec-tag">TypeScript</span>
-                                    <span class="spec-tag">Offline Encrypted Storage</span>
                                     <span class="spec-tag">Android SDK</span>
                                 </div>
                             </div>
@@ -1140,14 +1235,18 @@
                             </div>
 
                             <div class="showcase-footer">
-                                <a href="https://github.com/TheGrone/cvats/releases" target="_blank" rel="noopener noreferrer" class="showcase-link-primary">
+                                <a href="https://github.com/TheGrone/cvats/releases" target="_blank"
+                                    rel="noopener noreferrer" class="showcase-link-primary">
                                     <span>Descargar APK / Releases</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone/cvats" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone/cvats" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Código GitHub ↗</span>
                                 </a>
                             </div>
@@ -1189,32 +1288,41 @@ rhel-prod-02 : ok=14  changed=4  unreachable=0  <span class="nf-online">failed=0
                                 </div>
                             </div>
 
-                            <div class="stage-caption">Experiencia real en consultoría TI (INVOKE LTDA) &amp; formación RH294</div>
+                            <div class="stage-caption">Salida ilustrativa de referencia &bull; Experiencia INVOKE LTDA
+                                &amp; formación RH294</div>
                         </div>
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
                                 <span class="meta-kicker">INFRAESTRUCTURA &amp; AUTOMATIZACIÓN</span>
-                                <span class="demo-pill">Experiencia Real</span>
+                                <span class="demo-pill">Ejemplo ilustrativo</span>
                             </div>
 
                             <h3 class="showcase-title">Automatización RHEL &amp; Playbooks Ansible</h3>
                             <p class="showcase-desc">
-                                Implementación de playbooks idempotentes con Ansible para automatizar tareas operativas, aprovisionamiento de servidores Red Hat Enterprise Linux y despliegues continuos, reduciendo tiempos de ejecución en producción.
+                                Implementación de playbooks idempotentes con Ansible para automatizar tareas operativas,
+                                aprovisionamiento de servidores Red Hat Enterprise Linux y despliegues continuos,
+                                reduciendo tiempos de ejecución en producción.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce la arquitectura</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Reducción de Tiempos Operativos:</strong> Estandarización de configuraciones repetitivas mediante roles y playbooks Ansible reutilizables.</li>
-                                        <li><strong>Seguridad &amp; Hardening Linux:</strong> Configuración de SELinux, firewalld, gestión de usuarios/permisos y parches en RHEL.</li>
-                                        <li><strong>Respaldo Técnico:</strong> Aplicado en entorno productivo (INVOKE LTDA) y cursos oficiales Red Hat RH124, RH134 y RH294.</li>
+                                        <li><strong>Reducción de Tiempos Operativos:</strong> Estandarización de
+                                            configuraciones repetitivas mediante roles y playbooks Ansible
+                                            reutilizables.</li>
+                                        <li><strong>Seguridad &amp; Hardening Linux:</strong> Configuración de SELinux,
+                                            firewalld, gestión de usuarios/permisos y parches en RHEL.</li>
+                                        <li><strong>Respaldo Técnico:</strong> Aplicado en entorno productivo (INVOKE
+                                            LTDA) y cursos oficiales Red Hat RH124, RH134 y RH294.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1242,12 +1350,15 @@ rhel-prod-02 : ok=14  changed=4  unreachable=0  <span class="nf-online">failed=0
                             <div class="showcase-footer">
                                 <a href="#cv-seccion" class="showcase-link-primary">
                                     <span>Ver experiencia en CV</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Perfil GitHub ↗</span>
                                 </a>
                             </div>
@@ -1288,32 +1399,40 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                                 </div>
                             </div>
 
-                            <div class="stage-caption">Administración de clústeres OpenShift, Docker &amp; VMs (DO280 / DO380 / DO316)</div>
+                            <div class="stage-caption">Salida ilustrativa de referencia &bull; OpenShift, Docker &amp;
+                                VMs (DO280 / DO380 / DO316)</div>
                         </div>
 
                         <div class="showcase-body">
                             <div class="showcase-meta-row">
                                 <span class="meta-kicker">ORQUESTACIÓN &amp; ALTA DISPONIBILIDAD</span>
-                                <span class="demo-pill">Experiencia Real</span>
+                                <span class="demo-pill">Ejemplo ilustrativo</span>
                             </div>
 
                             <h3 class="showcase-title">Clústeres Red Hat OpenShift &amp; VMs</h3>
                             <p class="showcase-desc">
-                                Administración operativa de clústeres Red Hat OpenShift, gestión de contenedores Docker, máquinas virtuales (OpenShift Virtualization) y monitoreo de servicios para garantizar disponibilidad continua.
+                                Administración operativa de clústeres Red Hat OpenShift, gestión de contenedores Docker,
+                                máquinas virtuales (OpenShift Virtualization) y monitoreo de servicios para garantizar
+                                disponibilidad continua.
                             </p>
 
                             <div class="project-accordion">
                                 <button type="button" class="accordion-trigger" aria-expanded="false">
                                     <span>Conoce la arquitectura</span>
-                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
                                 <div class="accordion-content">
                                     <ul>
-                                        <li><strong>Orquestación Empresarial:</strong> Gestión de pods, rutas, namespaces, cuotas de recursos y RBAC en clústeres OpenShift.</li>
-                                        <li><strong>Virtualización Híbrida:</strong> Operación de máquinas virtuales junto a cargas en contenedores con alta disponibilidad.</li>
-                                        <li><strong>Respaldo Técnico:</strong> Experiencia laboral en INVOKE LTDA y formación oficial Red Hat DO280, DO380 y DO316.</li>
+                                        <li><strong>Orquestación Empresarial:</strong> Gestión de pods, rutas,
+                                            namespaces, cuotas de recursos y RBAC en clústeres OpenShift.</li>
+                                        <li><strong>Virtualización Híbrida:</strong> Operación de máquinas virtuales
+                                            junto a cargas en contenedores con alta disponibilidad.</li>
+                                        <li><strong>Respaldo Técnico:</strong> Experiencia laboral en INVOKE LTDA y
+                                            formación oficial Red Hat DO280, DO380 y DO316.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1341,12 +1460,15 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             <div class="showcase-footer">
                                 <a href="#cv-seccion" class="showcase-link-primary">
                                     <span>Ver experiencia en CV</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
                                         <line x1="7" y1="17" x2="17" y2="7"></line>
                                         <polyline points="7 7 17 7 17 17"></polyline>
                                     </svg>
                                 </a>
-                                <a href="https://github.com/TheGrone" target="_blank" rel="noopener noreferrer" class="showcase-link-secondary">
+                                <a href="https://github.com/TheGrone" target="_blank" rel="noopener noreferrer"
+                                    class="showcase-link-secondary">
                                     <span>Perfil GitHub ↗</span>
                                 </a>
                             </div>
@@ -1363,7 +1485,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                 <div class="section-header">
                     <span class="section-tag">// TECH_STACK &amp; CERTIFICATIONS</span>
                     <h2 class="section-title">Arsenal Técnico &amp; Certificaciones</h2>
-                    <p class="section-subtitle">Arquitectura full stack respaldada por certificaciones oficiales en infraestructura Red Hat y desarrollo de software.</p>
+                    <p class="section-subtitle">Arquitectura full stack respaldada por certificaciones oficiales en
+                        infraestructura Red Hat y desarrollo de software.</p>
                 </div>
 
                 <div class="skills-grid">
@@ -1381,7 +1504,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             <span class="skill-code">MOD_01 // UI_UX</span>
                         </div>
                         <h3>Frontend &amp; Mobile</h3>
-                        <p>Interfaces reactivas de alta velocidad, SPAs modernas y aplicaciones móviles nativas para Android.</p>
+                        <p>Interfaces reactivas de alta velocidad, SPAs modernas y aplicaciones móviles nativas para
+                            Android.</p>
                         <div class="tag-cloud">
                             <span class="tech-tag">React / Next.js</span>
                             <span class="tech-tag">TypeScript</span>
@@ -1407,7 +1531,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             <span class="skill-code">MOD_02 // CORE_API</span>
                         </div>
                         <h3>Backend, Datos &amp; IA Local</h3>
-                        <p>Microservicios escalables, diseño de bases de datos relacionales, procesos ETL y despliegue de LLMs locales.</p>
+                        <p>Microservicios escalables, diseño de bases de datos relacionales, procesos ETL y despliegue
+                            de LLMs locales.</p>
                         <div class="tag-cloud">
                             <span class="tech-tag">Python (FastAPI / Django / Flask)</span>
                             <span class="tech-tag">Java Spring Boot</span>
@@ -1434,7 +1559,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             <span class="skill-code">MOD_03 // DEVOPS_CLOUD</span>
                         </div>
                         <h3>Red Hat, Cloud &amp; DevOps</h3>
-                        <p>Orquestación de contenedores empresariales, automatización con Ansible y despliegues serverless en el Edge.</p>
+                        <p>Orquestación de contenedores empresariales, automatización con Ansible y despliegues
+                            serverless en el Edge.</p>
                         <div class="tag-cloud">
                             <span class="tech-tag">Red Hat OpenShift (DO280/DO380)</span>
                             <span class="tech-tag">Ansible Automation (RH294)</span>
@@ -1454,7 +1580,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                 <div class="section-header">
                     <span class="section-tag">// CURRICULUM_VITAE.PDF</span>
                     <h2 class="section-title">Expediente Profesional &amp; CV</h2>
-                    <p class="section-subtitle">Visualiza mi currículum directamente en línea o descárgalo en PDF listo para procesos de selección.</p>
+                    <p class="section-subtitle">Visualiza mi currículum directamente en línea o descárgalo en PDF listo
+                        para procesos de selección.</p>
                 </div>
 
                 <div class="cv-wrapper-card">
@@ -1468,7 +1595,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             </svg>
                             <div>
                                 <strong>CV_Matias_Pulgar_Salinas.pdf</strong>
-                                <span class="cv-sub">Ingeniero en Informática &bull; Duoc UC &bull; Consultor TI &amp; Dev</span>
+                                <span class="cv-sub">Ingeniero en Informática &bull; Duoc UC &bull; Consultor TI &amp;
+                                    Dev</span>
                             </div>
                         </div>
 
@@ -1504,7 +1632,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                     <span class="section-tag">// INITIALIZE_CONNECTION</span>
                     <h2 class="contacto-title">¿Construimos tu próximo sistema o plataforma?</h2>
                     <p class="contacto-sub">
-                        Disponible para desarrollo de software a medida, marketplaces, sistemas para empresas y posiciones como Ingeniero de Software / DevOps.
+                        Disponible para desarrollo de software a medida, marketplaces, sistemas para empresas y
+                        posiciones como Ingeniero de Software / DevOps.
                     </p>
 
                     <div class="contacto-items">
@@ -1512,7 +1641,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
                                 <polyline points="22,6 12,13 2,6"></polyline>
                             </svg>
                             <span>pulgarmatias8@gmail.com</span>
@@ -1584,11 +1714,13 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                         rel="noopener noreferrer" class="btn btn-primary btn-sm">
                         <span>Abrir en pestaña nueva ↗</span>
                     </a>
-                    <button id="closePreviewModalBtn" class="cv-modal-close" aria-label="Cerrar vista previa">&times;</button>
+                    <button id="closePreviewModalBtn" class="cv-modal-close"
+                        aria-label="Cerrar vista previa">&times;</button>
                 </div>
             </div>
             <div class="cv-modal-body">
-                <iframe id="previewModalIframe" src="about:blank" class="cv-modal-iframe" title="Previsualización interactiva de proyecto"></iframe>
+                <iframe id="previewModalIframe" src="about:blank" class="cv-modal-iframe"
+                    title="Previsualización interactiva de proyecto"></iframe>
             </div>
         </div>
     </div>
@@ -1624,7 +1756,8 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
                 <span>&bull;</span>
                 <a href="https://github.com/TheGrone" target="_blank" rel="noopener">GitHub</a>
                 <span>&bull;</span>
-                <a href="https://www.linkedin.com/in/matias-alejandro-pulgar-24353a255/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/matias-alejandro-pulgar-24353a255/" target="_blank"
+                    rel="noopener">LinkedIn</a>
             </div>
         </div>
     </footer>
@@ -1642,23 +1775,24 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
         <div class="chatbot-window" id="chatbotWindow" aria-hidden="true">
             <div class="chatbot-header">
                 <div class="chatbot-header-info">
-                    <div class="chatbot-avatar">🤖</div>
+                    <div class="chatbot-avatar">💬</div>
                     <div>
-                        <h4>Asistente de Matías</h4>
-                        <span class="chatbot-status"><span class="status-dot"></span> Te conecta por WhatsApp</span>
+                        <h4>Contacto rápido</h4>
+                        <span class="chatbot-status"><span class="status-dot"></span> Directo a WhatsApp</span>
                     </div>
                 </div>
-                <button id="chatbotClose" class="chatbot-close" aria-label="Cerrar chat">&times;</button>
+                <button id="chatbotClose" class="chatbot-close" aria-label="Cerrar contacto rápido">&times;</button>
             </div>
 
             <div class="chatbot-messages" id="chatbotMessages">
                 <div class="chat-msg bot-msg">
-                    ¡Hola! 👋 Soy el asistente virtual de <strong>Matías Pulgar</strong>. Selecciona una opción o
-                    escribe tu consulta para enviarla directo a su WhatsApp:
+                    ¡Hola! 👋 Elige un motivo o escribe tu mensaje para abrir una conversación directa con
+                    <strong>Matías Pulgar</strong> por WhatsApp:
                 </div>
                 <div class="chatbot-quick-replies" id="chatbotQuickReplies">
                     <button type="button" class="quick-reply-btn"
-                        data-msg="Hola Matías, vi tu portafolio y me gustaría cotizar un proyecto web o software.">💼 Cotizar
+                        data-msg="Hola Matías, vi tu portafolio y me gustaría cotizar un proyecto web o software.">💼
+                        Cotizar
                         proyecto</button>
                     <button type="button" class="quick-reply-btn"
                         data-msg="Hola Matías, te contacto por una oportunidad laboral / entrevista.">👨‍💻 Oportunidad
@@ -1693,7 +1827,7 @@ virtualmachine.kubevirt.io/rhel9-core   42d   <span class="nf-online">Running</s
     </div>
 
     <!-- Script JavaScript -->
-    <script src="script.js?v=2026.7"></script>
+    <script src="script.js?v=2026.10"></script>
 </body>
 
 </html>

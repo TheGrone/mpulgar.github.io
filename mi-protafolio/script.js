@@ -260,13 +260,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------
-    // 7. RESALTADO DE NAVEGACIÓN & BOTÓN VOLVER ARRIBA
+    // 7. RESALTADO DE NAVEGACIÓN, BARRA DE PROGRESO & VOLVER ARRIBA
     // ----------------------------------------------------
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-link');
     const backToTopBtn = document.getElementById('backToTop');
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
 
-    window.addEventListener('scroll', () => {
+    function updateScrollUI() {
         let currentSectionId = '';
         const scrollPosition = window.pageYOffset + 160;
 
@@ -288,7 +289,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backToTopBtn) {
             backToTopBtn.classList.toggle('visible', window.scrollY > 300);
         }
-    });
+
+        if (scrollProgressBar) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            scrollProgressBar.style.width = `${progress}%`;
+        }
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
