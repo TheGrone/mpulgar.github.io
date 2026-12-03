@@ -95,6 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div>[5] <strong style="color:#fb7185">Sistema PyMEs</strong> &rarr; sistema-pymes-peach.vercel.app</div>
                 <div>[6] <strong style="color:#38bdf8">Control de Asistencia</strong> &rarr; control-asistencia-beta-hazel.vercel.app</div>
                 <div>[7] <strong style="color:#c084fc">CV ATS Android App</strong> &rarr; github.com/TheGrone/cvats</div>
+                <div>[8] <strong style="color:#38bdf8">RHEL &amp; Ansible Automation</strong> &rarr; Playbooks &amp; Hardening</div>
+                <div>[9] <strong style="color:#fb7185">OpenShift &amp; Virtualization</strong> &rarr; Clústeres &amp; Docker</div>
             `;
         } else if (cmd.includes('cert')) {
             resp.innerHTML = `
@@ -166,8 +168,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------
-    // 5. MODAL DE PREVISUALIZACIÓN EN VIVO (BOTÓN ⤢ AMPLIAR)
+    // 5. CARGA BAJO DEMANDA DE IFRAMES & MODAL DE PREVISUALIZACIÓN
     // ----------------------------------------------------
+    document.querySelectorAll('.btn-load-live').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const url = btn.getAttribute('data-live-url');
+            const title = btn.getAttribute('data-live-title') || 'Vista en vivo';
+            const viewport = btn.closest('.browser-viewport');
+            if (!url || !viewport) return;
+
+            if (!viewport.querySelector('.live-preview-iframe')) {
+                const iframe = document.createElement('iframe');
+                iframe.src = url;
+                iframe.title = title;
+                iframe.className = 'live-preview-iframe';
+                iframe.loading = 'lazy';
+                iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+                viewport.appendChild(iframe);
+            }
+            btn.remove();
+        });
+    });
+
     const previewModal = document.getElementById('previewModal');
     const previewModalTitle = document.getElementById('previewModalTitle');
     const previewModalIframe = document.getElementById('previewModalIframe');

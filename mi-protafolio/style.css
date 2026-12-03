@@ -939,6 +939,12 @@ body.light-theme .filter-btn.active {
         #0c1322;
 }
 
+.stage-glow-devops {
+    background:
+        radial-gradient(ellipse 85% 70% at 50% 0%, rgba(56, 189, 248, 0.26) 0%, rgba(15, 23, 42, 0.94) 75%),
+        #091120;
+}
+
 .stage-topbar {
     display: flex;
     align-items: center;
@@ -1209,6 +1215,50 @@ body.light-theme .filter-btn.active {
     color: #050814;
     border-color: #38bdf8;
     transform: scale(1.05);
+}
+
+.btn-load-live {
+    position: absolute;
+    bottom: 0.8rem;
+    left: 0.8rem;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-full);
+    background: rgba(56, 189, 248, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-load-live:hover {
+    background: #38bdf8;
+    color: #050814;
+    transform: scale(1.04);
+}
+
+.viewport-devops {
+    background: #060a14;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: center;
+}
+
+.devops-terminal-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    width: 100%;
 }
 
 /* Showcase Móvil Android dentro de la ventana */
